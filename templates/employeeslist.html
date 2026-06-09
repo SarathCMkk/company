@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4 p-5 text-center mb-2">
+    <h2 class="mb-2">Employee List</h2>
+    <div class="row">
+        {% for i in employee %}
+        <div class="col-3 mt-5 mb-2">
+            <div class="card mx-auto card-style1" style="width: 13rem;background-color:#080b48;">
+                <img src="{{i.image.url}}" height="180px">
+                <div class="d-flex mt-2 mb-2">
+                    <h5 class="text-info ms-4">C-{{i.empid}}</h5>
+                    <h5 class="text-info ms-auto me-4">{{i.employeename}}</h5>
+                </div>
+                <a href="{% url 'employeedetail' i.id %}" class="btn btn-outline-info w-75 mx-auto mb-3">Employee
+                    Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

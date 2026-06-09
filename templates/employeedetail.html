@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container  mt-4 p-5">
+    <h2>Details of {{employee.employeename}}</h2>
+    <div class="card card-style2 mx-auto mb-3 mt-5" style="max-width:630px;">
+        <div class="row g-0">
+            <div class="col-6">
+                <div class="p-5 border border-info me-1">
+                    <img src="{{employee.image.url}}" style="height:200px;width:100%" alt="...">
+                </div>
+            </div>
+            <div class="col-6 d-flex flex-column border border-info">
+                <div class="card-body text-info">
+                    <h5 class="card-title">Emp id : {{employee.empid}}</h5>
+                    <h5 class="card-title">Name : {{employee.employeename}}</h5>
+                    <p class="card-text">Department : {{employee.department}}</p>
+                    <p class="card-text">Designation : {{employee.designation}}</p>
+                    <p class="card-text">Salary : {{employee.salary}}</p>
+                </div>
+                <div class="d-flex justify-content-between mt-auto ps-3 pe-3 mb-4">
+                    <a href="{% url 'edit' employee.id %}" class="btn btn-outline-info">Update Details</a>
+                    <a href="{% url 'delete' employee.id %}" class="btn btn-outline-info">Delete Employee</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
